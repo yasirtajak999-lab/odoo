@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Sale Order Form: Add LPO, RP, Site fields + Profitability tab -->
+    <record id="view_order_form_nojoom" model="ir.ui.view">
+        <field name="name">sale.order.form.nojoom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Add LPO, RP, Site fields in the header info area -->
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="lpo_number" placeholder="e.g. LPO-2024-001"/>
+                <field name="rp_number" placeholder="e.g. RP-5678"/>
+                <field name="site_location" placeholder="e.g. Tower B - Business Bay"/>
+            </xpath>
+
+            <!-- Add smart button for linked Purchase Orders -->
+            <div name="button_box" position="inside">
+                <button name="action_view_purchase_orders"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-shopping-cart"
+                        invisible="purchase_order_count == 0">
+                    <field name="purchase_order_count" widget="statinfo" string="Purchases"/>
+                </button>
+            </div>
+
+            <!-- Add Profitability notebook tab -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Profitability" name="profitability">
+                    <group>
+                        <group string="Profitability Summary">
+                            <field name="amount_untaxed" string="Total Revenue" readonly="1"/>
+                            <field name="total_purchase_cost" readonly="1"/>
+                            <field name="profit_amount" readonly="1"
+                                   decoration-success="profit_amount &gt; 0"
+                                   decoration-danger="profit_amount &lt; 0"/>
+                            <field name="profit_margin" readonly="1" widget="percentage"
+                                   decoration-success="profit_margin &gt; 0"
+                                   decoration-danger="profit_margin &lt; 0"/>
+                        </group>
+                    </group>
+                    <separator string="Linked Purchase Order Lines"/>
+                    <field name="purchase_order_ids" readonly="1" nolabel="1">
+                        <tree string="Linked Purchase Orders" create="0" edit="0" delete="0">
+                            <field name="name" string="PO Reference"/>
+                            <field name="partner_id" string="Vendor"/>
+                            <field name="date_order" string="PO Date"/>
+                            <field name="amount_untaxed" string="PO Amount"/>
+                            <field name="state" string="Status" widget="badge"
+                                   decoration-success="state == 'purchase'"
+                                   decoration-info="state == 'draft'"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Sale Order Search: Add LPO, RP, Site filters -->
+    <record id="view_sales_order_filter_nojoom" model="ir.ui.view">
+        <field name="name">sale.order.search.nojoom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_view_search_inherit_sale"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="lpo_number" string="LPO Number"/>
+                <field name="rp_number" string="RP Number"/>
+                <field name="site_location" string="Site / Location"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Sale Order List: Add LPO column -->
+    <record id="view_order_tree_nojoom" model="ir.ui.view">
+        <field name="name">sale.order.tree.nojoom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="lpo_number" optional="show"/>
+                <field name="site_location" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_nojoom_profitability_report_user,nojoom.profitability.report.user,model_nojoom_profitability_report,sales_team.group_sale_salesman,1,0,0,0
+access_nojoom_profitability_report_manager,nojoom.profitability.report.manager,model_nojoom_profitability_report,sales_team.group_sale_manager,1,1,1,1

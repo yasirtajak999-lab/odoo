@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Purchase Order Form: Add smart button for linked SOs -->
+    <record id="purchase_order_form_nojoom" model="ir.ui.view">
+        <field name="name">purchase.order.form.nojoom</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Smart button for linked Sales Orders -->
+            <div name="button_box" position="inside">
+                <button name="action_view_sale_orders"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-file-text-o"
+                        invisible="sale_order_count == 0">
+                    <field name="sale_order_count" widget="statinfo" string="Sales Orders"/>
+                </button>
+            </div>
+
+            <!-- Add SO reference columns in PO lines -->
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_id']" position="after">
+                <field name="sale_order_id" optional="show" string="Sales Order"/>
+                <field name="sale_line_id" optional="hide" string="SO Line"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

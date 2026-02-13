@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Inherit the invoice document template to add LPO, RP, and Site fields -->
+    <template id="report_invoice_document_nojoom"
+              inherit_id="account.report_invoice_document">
+
+        <!-- Add LPO Number, RP Number, and Site/Location in the invoice info section -->
+        <xpath expr="//div[@id='informations']" position="inside">
+            <div class="col-auto col-3 mw-100 mb-2" t-if="o.lpo_number" name="lpo_number">
+                <strong>LPO Number:</strong>
+                <p class="m-0" t-field="o.lpo_number"/>
+            </div>
+            <div class="col-auto col-3 mw-100 mb-2" t-if="o.rp_number" name="rp_number">
+                <strong>RP Number:</strong>
+                <p class="m-0" t-field="o.rp_number"/>
+            </div>
+            <div class="col-auto col-3 mw-100 mb-2" t-if="o.site_location" name="site_location">
+                <strong>Site / Location:</strong>
+                <p class="m-0" t-field="o.site_location"/>
+            </div>
+        </xpath>
+
+    </template>
+
+</odoo>
